@@ -1,0 +1,55 @@
+ <div>
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Logo</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapsibleNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/']" routerLinkActive="router-link-active" >Home</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Marcas</a
+              >
+              <ul class="dropdown-menu">
+                @for(marca of marcas; track marca){
+                <li>
+                    <a 
+                    [routerLink]="['cubos', marca]"
+                    routerLinkActive="router-link-active"
+                    class="dropdown-item"
+                    >{{marca}}</a>
+                </li>
+                }
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a *ngIf="estado" class="nav-link" [routerLink]="['/perfil']" routerLinkActive="router-link-active" >Perfil</a>
+            </li>
+            <li class="nav-item">
+              <a *ngIf="estado" class="nav-link" [routerLink]="['/compras']" routerLinkActive="router-link-active" >Compras</a>
+            </li>
+            <li class="nav-item">
+              <a *ngIf="estado" class="nav-link" [routerLink]="['/comprar']" routerLinkActive="router-link-active" >Realizar Compra</a>
+            </li>
+            <li class="nav-item">
+              <a *ngIf="estado" class="nav-link" (click)="Logout()" routerLinkActive="router-link-active" >Logout</a>
+              <a *ngIf="!estado" class="nav-link" [routerLink]="['/login']" routerLinkActive="router-link-active" >Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
